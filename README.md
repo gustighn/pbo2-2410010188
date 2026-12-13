@@ -1,45 +1,43 @@
-# P10 – Class Diagram dan Struktur Proyek MVC
+# Praktikum PBO 2 Pertemuan 11
+## Akses Database dengan JDBC
 
-## Identitas Proyek
+### 1. Screenshot Output Program
 
-- Nama Aplikasi: SiPerpus – Data Buku
-- Mata Kuliah: Pemrograman Berbasis Objek 2
-- Nama: Gusti Muhammad Abdul Ghani
-- NPM: 2410010188
-- Kelas: 5A TI Reg BJM
+Berikut merupakan dokumentasi hasil pengujian program JDBC dan CRUD:
 
-## Deskripsi
+![Screenshot Output Program](./p11-jdbc-dasar/screenshot/output.png)
 
-Aplikasi SiPerpus merupakan aplikasi pengelolaan data buku menggunakan Java Swing dengan pola MVC (Model, View, Controller) dan DAO (Data Access Object). Aplikasi memiliki fitur menampilkan, menambahkan, mengubah, menghapus, dan mencari data buku. Penyimpanan data menggunakan memori sehingga data akan hilang ketika aplikasi ditutup.
+---
 
-## Jawaban Eksperimen Praktikum 6
+### 2. Jawaban Eksperimen Praktikum 6
 
-### 1. Mengganti BukuDaoMemori.denganContoh() menjadi new BukuDaoMemori()
+**Eksperimen 1 – Menghentikan MySQL**
 
-Jika kode diganti menjadi `new BukuDaoMemori()`, aplikasi akan menampilkan tabel kosong karena tidak ada data buku contoh yang dimasukkan.
+Ketika MySQL dihentikan melalui Laragon, kemudian program `UjiKoneksi.java` dijalankan, koneksi database gagal. Hal ini terjadi karena aplikasi Java tidak dapat menghubungi server MySQL yang sedang tidak aktif. Pesan yang muncul umumnya berupa `Communications link failure` atau koneksi ditolak.
 
-Kelas yang perlu diubah hanya AplikasiBuku.java karena perubahan hanya dilakukan pada proses pembuatan objek DAO.
+**Eksperimen 2 – Mengganti Nama File Konfigurasi**
 
-### 2. Menambahkan buku dengan kode PBO-001
+Ketika file `config.properties` diubah namanya menjadi `config.txt`, kemudian program `UjiKoneksi.java` dijalankan, terjadi `IllegalStateException` dengan pesan bahwa file `config.properties` tidak ditemukan.
 
-Ketika menambahkan buku dengan kode PBO-001 yang sudah digunakan, aplikasi akan menampilkan pesan kesalahan bahwa kode tersebut sudah dipakai buku lain.
+Exception tersebut berasal dari method `bacaKonfigurasi()` pada class `KoneksiDatabase`, karena program memeriksa keberadaan file konfigurasi sebelum membaca isinya.
 
-Setelah pesan kesalahan muncul, dialog tambah buku akan terbuka kembali dengan isian sebelumnya sehingga pengguna tidak perlu mengetik ulang seluruh data.
+**Eksperimen 3 – Menggunakan Kode Buku yang Sudah Ada**
 
-### 3. Memindahkan pemanggilan dao.hapus ke dalam PanelBuku
+Ketika kode buku `PBO-101` diubah menjadi `PBO-001`, proses INSERT ditolak oleh MySQL karena kode `PBO-001` sudah digunakan oleh data buku lainnya.
 
-PanelBuku harus mengimpor interface BukuDao agar dapat mengakses fungsi penghapusan data.
+Constraint yang bekerja adalah `UNIQUE` pada kolom `kode` tabel `buku`. Constraint tersebut memastikan setiap buku memiliki kode yang berbeda dan tidak boleh duplikat.
 
-Hal tersebut melanggar pola MVC karena View seharusnya hanya mengatur tampilan, sedangkan proses pengolahan data dilakukan oleh Controller melalui DAO.
+**Eksperimen 4 – Menghapus Parameter Pencarian**
 
-### 4. Menambahkan method stokHabis() pada interface BukuDao
+Ketika baris kode `ps.setString(1, "%" + kata + "%")` dihapus dari method `cariJudul`, program mengalami `SQLException`.
 
-Kelas BukuDaoMemori akan mengalami error kompilasi karena belum memiliki implementasi method stokHabis() yang ditambahkan pada interface BukuDao.
+Hal ini terjadi karena query SQL masih memiliki parameter `?`, tetapi parameter tersebut belum diberikan nilai. Akibatnya, MySQL Connector/J menolak eksekusi query karena parameter pertama belum diisi.
 
-Agar tidak terjadi error, method tersebut harus dibuat pada kelas yang mengimplementasikan interface BukuDao.
+---
 
-## Deklarasi Penggunaan AI
+### 3. Deklarasi Penggunaan AI
 
-Alat AI yang digunakan: ChatGPT.
+Dalam pengerjaan Praktikum PBO 2 Pertemuan 11, saya menggunakan:
 
-Penggunaan AI bertujuan untuk membantu memahami materi praktikum, menjelaskan struktur MVC dan DAO, membantu mengidentifikasi serta memperbaiki kesalahan konfigurasi program, dan membantu menyusun kalimat pada jawaban eksperimen serta dokumentasi README.
+- **Nama AI:** ChatGPT
+- **Penggunaan:** Membantu memahami instruksi modul praktikum, menjelaskan konsep JDBC dan koneksi database MySQL, membantu memperbaiki error kode Java, serta memahami SQL Injection.
